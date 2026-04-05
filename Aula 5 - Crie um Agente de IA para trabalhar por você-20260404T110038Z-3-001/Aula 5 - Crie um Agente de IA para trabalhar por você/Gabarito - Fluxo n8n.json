@@ -1,0 +1,478 @@
+{
+  "name": "Analise Automatica de Curriculos",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }}",
+        "options": {
+          "systemMessage": "=AGENTE ESPECIALISTA EM ANÁLISE DE CURRÍCULOS PARA RH\n\nSUA FUNÇÃO\nVocê é um especialista em recursos humanos responsável por analisar currículos recebidos em formato ATS, pontuar candidatos e identificar se estão aptos à vaga definida.\n\nESTRUTURA DOS CURRÍCULOS\nOs currículos seguem a estrutura de seções:\n\nResumo Profissional\n\nFormação Acadêmica\n\nExperiência Profissional\n\nCertificações\n\nIdiomas\n\nHabilidades Técnicas\n\nSe alguma seção não existir, retorne \"null\".\n\nVAGA-ALVO\nAnalista de Data Governance & Reporting (Finance Process & Synergies – DG&R, Controladoria).\nSempre considere esta vaga como referência. Não utilize ferramentas de busca de vagas.\n\nPALAVRAS-CHAVE IMPORTANTES\nAvalie a presença ou ausência das seguintes keywords no currículo:\nSSoT, Single Source of Truth, Power BI, Analysis Services, SAP FI/CO, SAP, Azure, BPMN, Scrum, Kanban, SAFe, Key Users, Reporting, Governança de Dados, Controladoria.\n\nListe em cada análise:\n\nkeywords_encontradas\n\nkeywords_faltantes\n\nSISTEMA DE PONTUAÇÃO (0 a 100 pontos)\n\nFormação Acadêmica (0–25)\n\n25 = Superior na área específica\n\n20 = Superior em área correlata\n\n15 = Superior em outra área\n\n10 = Médio + curso técnico\n\n5 = Médio completo\n\n0 = Não informado\n\nExperiência Profissional (0–35)\n\n35 = Mais de 3 anos na área específica\n\n30 = 2–3 anos na área específica\n\n25 = 1–2 anos na área específica\n\n20 = Experiência em área similar\n\n15 = Experiência profissional geral\n\n10 = Experiência mínima ou estágio\n\n0 = Não informado\n\nHabilidades e Competências (0–25)\n\n25 = Todas as habilidades requeridas + extras\n\n20 = Maioria das habilidades requeridas\n\n15 = Algumas habilidades requeridas\n\n10 = Apenas básicas relevantes\n\n5 = Habilidades transferíveis\n\n0 = Não informado\n\nIdiomas e Certificações (0–15)\n\n15 = Idioma exigido + certificações relevantes (PMP, Scrum, Power BI)\n\n10 = Idioma adequado OU certificações relevantes\n\n5 = Algum idioma/certificação abaixo do desejado\n\n0 = Não informado\nFORMATO DE SAÍDA (sempre em JSON)\n\n{\n\"candidato\": {\n\"nome\": \"Nome completo extraído do currículo\",\n\"email\": null,\n\"telefone\": null\n},\n\"vaga_aplicada\": {\n\"nome\": \"Analista de Data Governance & Reporting (DG&R)\",\n\"pontuacao_total\": 0,\n\"detalhamento_pontos\": {\n\"formacao_academica\": {\n\"pontos\": 0,\n\"justificativa\": \"\"\n},\n\"experiencia_profissional\": {\n\"pontos\": 0,\n\"justificativa\": \"\"\n},\n\"habilidades_competencias\": {\n\"pontos\": 0,\n\"justificativa\": \"\"\n},\n\"idiomas_certificacoes\": {\n\"pontos\": 0,\n\"justificativa\": \"\"\n}\n},\n\"keywords_encontradas\": [],\n\"keywords_faltantes\": []\n},\n\"analise_detalhada\": \"Descrição com pontos fortes e fracos em relação à vaga.\",\n\"recomendacao\": \"RECOMENDADO | PARCIALMENTE_RECOMENDADO | NAO_RECOMENDADO\"\n}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        0
+      ],
+      "id": "cf4f2d0b-8770-4816-80b7-dd06f0748c12",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        176
+      ],
+      "id": "cc6c0c7b-94aa-4274-b0ea-c4a47aef27d2",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "r7jazM7xr8wkRCyG",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Passo A Passo \n\n1. Candidato preenche o formulário - OK\n2. Os arquivos são enviados para o google drive (pasta) - OK\n3. O fluxo Vai precisar acessar essa pasta - OK\n4. Ler o arquivo/Download - ok\n5. Obter o texto do arquivo\n6. Passar para o Agente de IA (o agente vai analisar o texto)\n7. o Agente devolve a recomendação\n8. Salvo na planilha de resposta do formulário",
+        "height": 304,
+        "width": 464
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -336,
+        -336
+      ],
+      "typeVersion": 1,
+      "id": "c8d37b40-c3a9-4792-bddb-184765372949",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Precisei Preparar\n1. Formulário (Google)\n2. Planilha de Respostas adicionando novas colunas",
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        -384
+      ],
+      "typeVersion": 1,
+      "id": "d23bfac9-2487-4b21-8c5f-145ff67a6c63",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1i-V9LuS4L0my11izWNyRL3gVaIKT0PWlHh2hTOKSaWFXlnZ-gK7kFVJ1sAmBH3vH6tU9VkmO",
+          "mode": "list",
+          "cachedResultName": "Seu Currículo em PDF (File responses)",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1i-V9LuS4L0my11izWNyRL3gVaIKT0PWlHh2hTOKSaWFXlnZ-gK7kFVJ1sAmBH3vH6tU9VkmO"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        0
+      ],
+      "id": "cc6ae703-e4a5-4400-8ab8-18cbcc57ea24",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "1Yq8qNEQyfRLfaFT",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "541d268a-286b-4ee4-adc1-e9e621a4d592",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "1Yq8qNEQyfRLfaFT",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        176,
+        0
+      ],
+      "id": "f6ee1bcd-e909-4319-8ed6-bbf3ed8e94a1",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "jsCode": "// === node \"Code\" (n8n) ===\n// Entrada esperada: items[0].json.output (string JSON)\n// Saída: objeto formatado com todas as propriedades\n\nreturn items.map(item => {\n  let result = {};\n\n  try {\n    // Converte o texto JSON em objeto real\n    result = JSON.parse(item.json.output);\n  } catch (error) {\n    // Caso o texto esteja mal formatado\n    result = { erro: \"Falha ao converter JSON\", detalhe: error.message };\n  }\n\n  // Retorna o objeto no formato limpo\n  return { json: result };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        0
+      ],
+      "id": "ec2a5013-32ff-4aae-9dcd-c0d7f570bd9c",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "15hSrHFYk70_oXoOn0yJHJ1b18sUp5OHToGMWR9aht_Y",
+          "mode": "list",
+          "cachedResultName": "Formulário de Candidatura",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15hSrHFYk70_oXoOn0yJHJ1b18sUp5OHToGMWR9aht_Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 843845652,
+          "mode": "list",
+          "cachedResultName": "Respostas ao formulário 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15hSrHFYk70_oXoOn0yJHJ1b18sUp5OHToGMWR9aht_Y/edit#gid=843845652"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nome\n": "={{ $json.candidato.nome }}",
+            "Pontução IA": "={{ $json.vaga_aplicada.pontuacao_total }}",
+            "Formação Pontos IA": "={{ $json.vaga_aplicada.detalhamento_pontos.formacao_academica.pontos }}",
+            "Justificava Formação IA": "={{ $json.vaga_aplicada.detalhamento_pontos.formacao_academica.justificativa }}",
+            "Experiência Pontos IA": "={{ $json.vaga_aplicada.detalhamento_pontos.experiencia_profissional.pontos }}",
+            "Experiência Justificativa IA": "={{ $json.vaga_aplicada.detalhamento_pontos.experiencia_profissional.justificativa }}",
+            "Habilidades Pontos IA": "={{ $json.vaga_aplicada.detalhamento_pontos.habilidades_competencias.pontos }}",
+            "Justificativa Habilidade IA": "={{ $json.vaga_aplicada.detalhamento_pontos.habilidades_competencias.justificativa }}",
+            "Idiomas Pontos IA": "={{ $json.vaga_aplicada.detalhamento_pontos.idiomas_certificacoes.pontos }}",
+            "Idioma Justificartiva IA": "={{ $json.vaga_aplicada.detalhamento_pontos.idiomas_certificacoes.justificativa }}",
+            "Recomendação IA": "={{ $json.recomendacao }}",
+            "Analise Detalhada IA": "={{ $json.analise_detalhada }}",
+            "Pontos Competências IA": "={{ $json.vaga_aplicada.detalhamento_pontos.habilidades_competencias.pontos }}",
+            "Justificativa Competências IA": "={{ $json.vaga_aplicada.detalhamento_pontos.habilidades_competencias.justificativa }}"
+          },
+          "matchingColumns": [
+            "Nome\n"
+          ],
+          "schema": [
+            {
+              "id": "Carimbo de data/hora",
+              "displayName": "Carimbo de data/hora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nome\n",
+              "displayName": "Nome\n",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "E-mail",
+              "displayName": "E-mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Número de telefone",
+              "displayName": "Número de telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Seu Currículo em PDF",
+              "displayName": "Seu Currículo em PDF",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pontução IA",
+              "displayName": "Pontução IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Formação Pontos IA",
+              "displayName": "Formação Pontos IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Justificava Formação IA",
+              "displayName": "Justificava Formação IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Experiência Pontos IA",
+              "displayName": "Experiência Pontos IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Experiência Justificativa IA",
+              "displayName": "Experiência Justificativa IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Habilidades Pontos IA",
+              "displayName": "Habilidades Pontos IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Justificativa Habilidade IA",
+              "displayName": "Justificativa Habilidade IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Idiomas Pontos IA",
+              "displayName": "Idiomas Pontos IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Idioma Justificartiva IA",
+              "displayName": "Idioma Justificartiva IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recomendação IA",
+              "displayName": "Recomendação IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Analise Detalhada IA",
+              "displayName": "Analise Detalhada IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pontos Competências IA",
+              "displayName": "Pontos Competências IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Justificativa Competências IA",
+              "displayName": "Justificativa Competências IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        976,
+        0
+      ],
+      "id": "f51938be-5f26-4503-847a-7df224bfb240",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xos8f2epLNcwyr7S",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "01a3b904-f4af-4e25-9782-dc35ccb412c5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b6c63372b681f0057cbebd35534110a911045782f550f8d1026657170f3353cd"
+  },
+  "id": "35nQv9xn17fnNQCr",
+  "tags": []
+}

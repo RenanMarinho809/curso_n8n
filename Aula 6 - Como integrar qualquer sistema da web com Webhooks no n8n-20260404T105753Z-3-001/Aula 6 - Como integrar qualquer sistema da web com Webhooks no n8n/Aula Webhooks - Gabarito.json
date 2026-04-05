@@ -1,0 +1,617 @@
+{
+  "name": "Aula Webhooks - Gabarito",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aula-cookie-create",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -64,
+        0
+      ],
+      "id": "4e7fe9fb-963e-425f-a16c-f760c132b16d",
+      "name": "Webhook",
+      "webhookId": "e984c9f1-41ca-4d92-8dcc-e393a10050ae"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1iBTYAEMQRpAbas8RZSbTKXlBY5ODsxiC0wxWI1QqcUQ",
+          "mode": "list",
+          "cachedResultName": "Base de Vendas - Cookies",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iBTYAEMQRpAbas8RZSbTKXlBY5ODsxiC0wxWI1QqcUQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Base",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iBTYAEMQRpAbas8RZSbTKXlBY5ODsxiC0wxWI1QqcUQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Data": "={{ $json.body.data }}",
+            "Nome do Cliente": "={{ $json.body.cliente }}",
+            "Telefone": "={{ $json.body.telefone }}",
+            "Tipo de Cookie": "={{ $json.body.produto }}",
+            "Quantidade": "={{ $json.body.quantidade }}",
+            "Preço": "={{ $json.body.preco_unitario }}",
+            "Forma de Pagamento": "={{ $json.body.forma_pagamento }}",
+            "Vendedor": "={{ $json.body.vendedor }}",
+            "Oberservações": "={{ $json.body.observacoes }}",
+            "Hora": "={{ $json.body.hora }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Hora",
+              "displayName": "Hora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nome do Cliente",
+              "displayName": "Nome do Cliente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Telefone",
+              "displayName": "Telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tipo de Cookie",
+              "displayName": "Tipo de Cookie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantidade",
+              "displayName": "Quantidade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preço",
+              "displayName": "Preço",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Forma de Pagamento",
+              "displayName": "Forma de Pagamento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Vendedor",
+              "displayName": "Vendedor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Oberservações",
+              "displayName": "Oberservações",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        160,
+        0
+      ],
+      "id": "bd6b8150-9807-442b-9d4e-88bc929384e4",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xos8f2epLNcwyr7S",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "aula-cookie-read",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -64,
+        224
+      ],
+      "id": "92d8d494-24f1-4f12-95c0-580d10da8c34",
+      "name": "Webhook1",
+      "webhookId": "e984c9f1-41ca-4d92-8dcc-e393a10050ae"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        384,
+        224
+      ],
+      "id": "93b77a9e-4108-453d-a9c7-e4d86118d2fa",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1iBTYAEMQRpAbas8RZSbTKXlBY5ODsxiC0wxWI1QqcUQ",
+          "mode": "list",
+          "cachedResultName": "Base de Vendas - Cookies",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iBTYAEMQRpAbas8RZSbTKXlBY5ODsxiC0wxWI1QqcUQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Base",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1iBTYAEMQRpAbas8RZSbTKXlBY5ODsxiC0wxWI1QqcUQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        160,
+        224
+      ],
+      "id": "058cc73c-ae95-4d00-a173-e5645c06902d",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xos8f2epLNcwyr7S",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://brapi.dev/api/quote/{{ $json.tickers }}?token=b58CMyZgrwFUQfi1wTXqac",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer b58CMyZgrwFUQfi1wTXqac"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        784,
+        768
+      ],
+      "id": "316d3061-13e7-4b39-8e16-a2352a4df292",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{ \"tickers\": [\"PETR4\",\"WEGE3\",\"ITUB4\"] }\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        160,
+        720
+      ],
+      "id": "fd8f8f9a-f495-4bc4-90a9-f2cd79c75fb9",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        560,
+        720
+      ],
+      "id": "fdedcafc-9d3f-4bec-98bc-09c4197eb80a",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "tickers",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        336,
+        720
+      ],
+      "id": "2cfd2bcd-4c0c-4202-931c-b37b6e4b4689",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "results[0].symbol",
+              "renameField": true,
+              "outputFieldName": "Ticker"
+            },
+            {
+              "fieldToAggregate": "results[0].regularMarketPrice",
+              "renameField": true,
+              "outputFieldName": "Preço"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        784,
+        576
+      ],
+      "id": "e4bbbbb2-8102-4d59-85cb-7af7ce9554a9",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "path": "exemplo-api",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -64,
+        720
+      ],
+      "id": "ca77ff84-01e1-41cd-9cd1-37b70592db61",
+      "name": "Exemplo API",
+      "webhookId": "358f0f71-38e1-41fb-ab89-e1cfdb7c4df4"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1648,
+        576
+      ],
+      "id": "4e77db8f-0692-49ef-b5ba-e7a9e347ddf2",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "content": "## Loja de Cookies\n\n",
+        "height": 480,
+        "width": 800
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -128,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "f37b6655-2008-4658-a17c-7a9f5092970b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Exemplo API externa\n**Double click** to edit me. [Guide](https://docs.n8n.io/workflows/sticky-notes/)",
+        "height": 592,
+        "width": 2000,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -128,
+        480
+      ],
+      "typeVersion": 1,
+      "id": "e64f6df8-ebd2-4186-b63a-a4750f83224c",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Seguem as ações com seus respectivos preços para análise.\n\nAções: {{ $json.Ticker }}\n\npreços: {{ $json[\"Preço\"] }}\n\n",
+        "options": {
+          "systemMessage": "Você é um analista de mercado financeiro experiente e irá receber algumas ações com os preços atuais.\n\nVocê precisa fornecer uma análise de cada uma delas destacando pontos relevantes que possam favorecer uma compra e pontos de atenção também. \n\nImportante ressaltar que isso é apenas para um conteúdo educacional e não vai configurar uma recomendação de compra ou venda."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        576
+      ],
+      "id": "7a2b0954-a6c2-4ff1-b876-2f6489711823",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        752
+      ],
+      "id": "bdb8fe23-9e00-4ad1-9937-3a1edd8a987f",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "r7jazM7xr8wkRCyG",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// === Code node (JavaScript) — n8n ===\n// Entrada: items[0].json.output (string grande vindo do AI Agent)\n// Saída: { intro, analise_acoes: [...], consideracoes_finais: [...], observacao }\n\nfunction toNumberBR(str) {\n  if (!str) return null;\n  return Number(String(str).replace(/\\./g, '').replace(',', '.').trim());\n}\n\nfunction normalize(text) {\n  if (!text) return '';\n  // Converte \\n literais para nova linha real e remove CR\n  let t = String(text).replace(/\\\\n/g, '\\n').replace(/\\r/g, '');\n  // Normaliza traços (–, —) para facilitar matching, mas sem perder o original nas frases\n  return t;\n}\n\nfunction getIntro(full) {\n  // Tudo antes da primeira linha '---' é a introdução\n  const idx = full.indexOf('\\n---');\n  return (idx > -1 ? full.slice(0, idx) : '').trim();\n}\n\nfunction splitSections(full) {\n  // Encontra cabeçalhos: \"### TICKER (Empresa) – Preço: R$29,71\"\n  // Aceita: 'Preço' ou 'Preço atual', com ou sem espaços extra, e diferentes traços (–, -)\n  const reHeader = /^(?:#{2,3})\\s*([A-Z0-9]+)\\s*\\(([^)]+)\\)\\s*[—–-]\\s*(?:Preço(?:\\s*atual)?\\s*:)?\\s*R\\$\\s*([\\d\\.,]+)/gmi;\n  const matches = [];\n  let m;\n  while ((m = reHeader.exec(full)) !== null) {\n    matches.push({\n      ticker: m[1].trim(),\n      empresa: m[2].trim(),\n      precoStr: m[3].trim(),\n      start: m.index\n    });\n  }\n  // Monta blocos por faixa\n  const sections = [];\n  for (let i = 0; i < matches.length; i++) {\n    const cur = matches[i];\n    const nextStart = (i < matches.length - 1) ? matches[i + 1].start : full.length;\n    const bloco = full.slice(cur.start, nextStart);\n    sections.push({ ...cur, bloco });\n  }\n  return sections;\n}\n\nfunction extractBullets(block, labelRegex) {\n  // Pega a sub-seção que começa pelo label (**Pontos favoráveis:** / **Pontos de atenção:**)\n  const m = block.match(labelRegex);\n  if (!m) return [];\n  // Trecho a partir do label até antes do próximo label ou fim\n  const startIdx = block.indexOf(m[0]);\n  // Remove o título e pega o restante\n  const after = block.slice(startIdx + m[0].length);\n  // Até antes do próximo título (Pontos de atenção ou Considerações ou ###)\n  const stopMatch = after.search(/^\\s*\\*\\*Pontos\\s+de\\s+aten[cç][aã]o:?\\*\\*|^\\s*###|\\n---/gmi);\n  const content = stopMatch >= 0 ? after.slice(0, stopMatch) : after;\n\n  // Linhas com \"-\" ou \"*\"\n  return content\n    .split('\\n')\n    .map(s => s.trim())\n    .filter(s => /^[-*]\\s+/.test(s))\n    .map(s => s.replace(/^[-*]\\s+/, '').trim())\n    .filter(Boolean);\n}\n\nfunction parseConsideracoes(full) {\n  // Localiza \"### Considerações finais:\"\n  const m = full.match(/^\\s*#{2,3}\\s*Considera[cç][oõ]es\\s+finais\\s*:?\\s*$/gmi);\n  if (!m) return [];\n  const title = m[0];\n  const start = full.indexOf(title);\n  const after = full.slice(start + title.length);\n  // Vai até o próximo cabeçalho ou fim\n  const stop = after.search(/^\\s*#{2,3}\\s+/gmi);\n  const bloco = stop >= 0 ? after.slice(0, stop) : after;\n\n  return bloco\n    .split('\\n')\n    .map(s => s.trim())\n    .filter(s => /^[-*]\\s+/.test(s))\n    .map(s => s.replace(/^[-*]\\s+/, '').trim())\n    .filter(Boolean);\n}\n\n// === MAIN ===\nconst raw = (items[0]?.json?.output ?? items[0]?.json?.text ?? '').toString();\nconst text = normalize(raw);\n\nif (!text) {\n  return [{ json: { error: 'Entrada vazia: esperado json.output com o texto do AI Agent.' } }];\n}\n\nconst intro = getIntro(text);\nconst sectionObjs = splitSections(text);\n\nconst analise_acoes = sectionObjs.map(s => {\n  const pontos_favoraveis = extractBullets(\n    s.bloco,\n    /\\*\\*Pontos\\s+favor[áa]veis:?\\*\\*/i\n  );\n  const pontos_atencao = extractBullets(\n    s.bloco,\n    /\\*\\*Pontos\\s+de\\s+aten[cç][aã]o:?\\*\\*/i\n  );\n\n  return {\n    ticker: s.ticker,\n    empresa: s.empresa,\n    preco_atual: toNumberBR(s.precoStr),\n    pontos_favoraveis,\n    pontos_atencao\n  };\n}).filter(x => x.ticker); // remove vazios\n\nconst consideracoes_finais = parseConsideracoes(text);\n\nreturn [{\n  json: {\n    intro,\n    analise_acoes,\n    consideracoes_finais,\n    observacao: \"Esta análise é educativa e não constitui recomendação de compra ou venda.\"\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        576
+      ],
+      "id": "45044227-0aee-4185-a5e4-ffe2b9b8bdde",
+      "name": "Fromatar Output Agente de IA"
+    }
+  ],
+  "pinData": {
+    "Exemplo API": [
+      {
+        "json": {
+          "headers": {
+            "host": "localhost:5678",
+            "connection": "keep-alive",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+            "sec-ch-ua": "\"Google Chrome\";v=\"141\", \"Not?A_Brand\";v=\"8\", \"Chromium\";v=\"141\"",
+            "sec-ch-ua-mobile": "?0",
+            "accept": "*/*",
+            "origin": "https://22e42027-29a8-48de-946a-007bd1c302dd.lovableproject.com",
+            "sec-fetch-site": "cross-site",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-dest": "empty",
+            "accept-encoding": "gzip, deflate, br, zstd",
+            "accept-language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+            "if-none-match": "W/\"1224-CObikHLQQGxtNBbOOMb3CugrSfk\""
+          },
+          "params": {},
+          "query": {},
+          "body": {},
+          "webhookUrl": "http://localhost:5678/webhook/exemplo-api",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exemplo API": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Fromatar Output Agente de IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fromatar Output Agente de IA": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4a8dbdf3-509e-4cec-95bb-9cfde8c78d8a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b6c63372b681f0057cbebd35534110a911045782f550f8d1026657170f3353cd"
+  },
+  "id": "KCiOJE1nRXpCIhC7",
+  "tags": []
+}

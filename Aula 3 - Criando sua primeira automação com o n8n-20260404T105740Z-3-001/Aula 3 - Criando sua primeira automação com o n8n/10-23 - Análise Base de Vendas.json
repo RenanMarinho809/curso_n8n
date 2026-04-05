@@ -1,0 +1,196 @@
+{
+  "name": "Análise Base de Vendas",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Quero um fluxo que me envia por email um relatório/resumo das vendas que estão em uma planilha",
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "b9021da4-ab5d-49c0-a1f0-d763a91d3175",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1oxdvmt7lV-9IDY2_9hX7cDnzhKGl3N-RGgLKRNWr7xw",
+          "mode": "list",
+          "cachedResultName": "Base Vendas - Aula",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oxdvmt7lV-9IDY2_9hX7cDnzhKGl3N-RGgLKRNWr7xw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Vendas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oxdvmt7lV-9IDY2_9hX7cDnzhKGl3N-RGgLKRNWr7xw/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        0
+      ],
+      "id": "cb3cf505-e063-48cc-98fb-4a8ae4b8534c",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qAgt4ShcqQeQyd6e",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "sum",
+              "field": "Valor Total"
+            }
+          ]
+        },
+        "fieldsToSplitBy": "Produto",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "c42575bd-1c25-4e0b-a8da-c3903ac3db38",
+      "name": "Summarize"
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "fileName": "Relatório de Vendas"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "e5cca248-c137-4fbd-87c3-de40b68a03eb",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "sendTo": "aulas.hashtag.nocodeia@gmail.com",
+        "subject": "Relatório de Vendas",
+        "message": "=<h3>Resumo de Vendas por Produto</h3>\n<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-family:Arial,sans-serif\">\n  <tr>\n    <th>Produto</th>\n    <th>Total de Vendas</th>\n  </tr>\n  {{$items(\"Summarize\").map(i => `<tr>\n    <td>${i.json.Produto}</td>\n    <td style=\"text-align:right\">R$ ${Number(i.json.sum_Valor_Total||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>\n  </tr>`).join('')}}\n</table>\n",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        832,
+        0
+      ],
+      "id": "272e4c70-660c-4052-ab4f-482d0450ca3e",
+      "name": "Send a message",
+      "webhookId": "7a444539-daa0-4c5b-8e53-0de61033cb0d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "93ZCbtELLYBwxAU5",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -32,
+        0
+      ],
+      "id": "6727b1fe-ef9d-406f-9d2b-e864cfca1085",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "46cba42e-0fcc-472e-bbb0-bfbffa0a46fc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f85496e13ff34e1c9ce88428379567dc266ea08499e5b7f5900088f66070d960"
+  },
+  "id": "uFj0kk5k0YQ9awSB",
+  "tags": []
+}

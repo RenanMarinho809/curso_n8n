@@ -1,0 +1,398 @@
+{
+  "name": "My workflow 5",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        192
+      ],
+      "id": "f2ad4922-48a7-4dd7-9d9b-be5710b18d76",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "sendTo": "aulas.hashtag.nocodeia@gmail.com",
+        "subject": "Relatório de Ações",
+        "message": "={{ $json.htmlBody }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1184,
+        -96
+      ],
+      "id": "646c9271-a2f1-4697-8dcf-c610fca54032",
+      "name": "Send a message",
+      "webhookId": "0bd97f6a-0bd2-4516-98ad-b0c9fce5648a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "93ZCbtELLYBwxAU5",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://brapi.dev/api/quote/{{ $json.tickers }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer b58CMyZgrwFUQfi1wTXqac"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        736,
+        192
+      ],
+      "id": "6e1ded63-5d6b-482d-80fc-5bb525763c44",
+      "name": "Pegar Cotação"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{ \n  \"tickers\": [\"PETR4\",\"WEGE3\",\"ITUB4\"] \n}\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        64,
+        144
+      ],
+      "id": "5c2fa892-3c68-4a4e-80ce-33c8629bbe1d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "tickers",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        288,
+        144
+      ],
+      "id": "c346e5b4-0329-4448-87a7-3b388572eba6",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        512,
+        144
+      ],
+      "id": "50846348-fae4-44a9-90c5-1c42a9676b37",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "results[0].symbol",
+              "renameField": true,
+              "outputFieldName": "Ticker"
+            },
+            {
+              "fieldToAggregate": "results[0].regularMarketPrice",
+              "renameField": true,
+              "outputFieldName": "Cotação"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        736,
+        0
+      ],
+      "id": "e0ac4219-0beb-44dd-94e6-f5e855903244",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node — Run Once for All Items\n// Monta tabela HTML com colunas Ticker e Preço\n\nconst data = $input.item.json; // Pega o único objeto agregado\nconst tickers = data[\"Ticker\"];\nconst cotacoes = data[\"Cotação\"];\n\nlet html = `\n<h3>Cotações</h3>\n<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\">\n  <tr>\n    <th>Ticker</th>\n    <th>Preço</th>\n  </tr>\n`;\n\nfor (let i = 0; i < tickers.length; i++) {\n  html += `\n  <tr>\n    <td>${tickers[i]}</td>\n    <td>R$ ${Number(cotacoes[i]).toFixed(2)}</td>\n  </tr>`;\n}\n\nhtml += `\n</table>\n`;\n\nreturn [{\n  json: {\n    htmlBody: html\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        -96
+      ],
+      "id": "adc55b74-9838-4896-9124-d0e596694b0e",
+      "name": "Montar Email"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -384,
+        0
+      ],
+      "id": "809257ca-ab15-47bd-a1d7-937ee54363cb",
+      "name": "Telegram Trigger",
+      "webhookId": "6d356c08-26e1-4581-be0b-68ee1ebc8020",
+      "credentials": {
+        "telegramApi": {
+          "id": "cs0rFXD9T5yBbb18",
+          "name": "Relatório Ações"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "70ec95fd-ffb0-42ac-945e-a110db3585df",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "Relatório",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "257f5f8d-6d57-4037-8a31-34090ab75b88",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "relatório",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "27d103e4-0b0f-4b80-8831-bbd6a3f0bc59",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "relatorio",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "091ed84b-8363-4967-9aea-6dc16913d208",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1184,
+        96
+      ],
+      "id": "d5c6cc96-779d-4fbf-b65f-bacec25e4e98",
+      "name": "Send a text message",
+      "webhookId": "a91d16c6-4b8d-408b-96ea-90724b8f1d30",
+      "credentials": {
+        "telegramApi": {
+          "id": "cs0rFXD9T5yBbb18",
+          "name": "Relatório Ações"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node — Run Once for All Items\n// Monta tabela em texto (Markdown) com colunas Ticker e Preço\n\nconst data = $input.item.json;\nconst tickers = data[\"Ticker\"];\nconst cotacoes = data[\"Cotação\"];\n\nlet msg = \"*Cotações*\\n\\n\";\nmsg += \"`Ticker   | Preço`\\n\";\nmsg += \"`-----------------`\\n\";\n\nfor (let i = 0; i < tickers.length; i++) {\n  const ticker = tickers[i].padEnd(7, \" \");\n  const preco = (\"R$ \" + Number(cotacoes[i]).toFixed(2)).padEnd(7, \" \");\n  msg += \"`\" + ticker + \"| \" + preco + \"`\\n\";\n}\n\nreturn [{\n  json: {\n    text: msg\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        96
+      ],
+      "id": "6366bd3e-4aec-447c-91a8-c92464145062",
+      "name": "Montar Telegram"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pegar Cotação": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pegar Cotação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Montar Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Montar Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Montar Email": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar Telegram": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3334e7e3-6137-4612-a420-4781a5cee3a5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f85496e13ff34e1c9ce88428379567dc266ea08499e5b7f5900088f66070d960"
+  },
+  "id": "qsXCw2b9PKPUHzM9",
+  "tags": []
+}

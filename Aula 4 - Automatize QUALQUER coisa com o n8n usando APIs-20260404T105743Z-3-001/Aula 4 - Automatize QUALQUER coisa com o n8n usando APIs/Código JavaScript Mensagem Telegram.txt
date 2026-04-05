@@ -1,0 +1,22 @@
+// n8n Code node — Run Once for All Items
+// Monta tabela em texto (Markdown) com colunas Ticker e Preço
+
+const data = $input.item.json;
+const tickers = data["Ticker"];
+const cotacoes = data["Cotação"];
+
+let msg = "*Cotações*\n\n";
+msg += "`Ticker   | Preço`\n";
+msg += "`-----------------`\n";
+
+for (let i = 0; i < tickers.length; i++) {
+  const ticker = tickers[i].padEnd(7, " ");
+  const preco = ("R$ " + Number(cotacoes[i]).toFixed(2)).padEnd(7, " ");
+  msg += "`" + ticker + "| " + preco + "`\n";
+}
+
+return [{
+  json: {
+    text: msg
+  }
+}];

@@ -1,0 +1,33 @@
+// n8n Code node — Run Once for All Items
+// Monta tabela HTML com colunas Ticker e Preço
+
+const data = $input.item.json; // Pega o único objeto agregado
+const tickers = data["Ticker"];
+const cotacoes = data["Cotação"];
+
+let html = `
+<h3>Cotações</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr>
+    <th>Ticker</th>
+    <th>Preço</th>
+  </tr>
+`;
+
+for (let i = 0; i < tickers.length; i++) {
+  html += `
+  <tr>
+    <td>${tickers[i]}</td>
+    <td>R$ ${Number(cotacoes[i]).toFixed(2)}</td>
+  </tr>`;
+}
+
+html += `
+</table>
+`;
+
+return [{
+  json: {
+    htmlBody: html
+  }
+}];
